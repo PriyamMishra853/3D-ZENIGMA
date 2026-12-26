@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NSP Citizen — National Scholarship Portal Digital Makeover</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --shell: rgba(15, 31, 75, 0.035);
+      --ink: #0F1F4B;
+      --ink-muted: #475569;
+      --primary: #1D4ED8;
+      --primary-deep: #0F1F4B;
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
+      --hairline: rgba(15, 31, 75, 0.09);
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-a11y: 'Atkinson Hyperlegible', var(--font-sans);
+      --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+      --radius-outer: 26px;
+      --radius-inner: 20px;
+    }
+
+    body.calm-mode {
+      --bg: #070D1B;
+      --surface: #0F1A30;
+      --shell: rgba(255, 255, 255, 0.06);
+      --ink: #F8FAFC;
+      --ink-muted: #CBD5E1;
+      --primary: #3B82F6;
+      --primary-deep: #60A5FA;
+      --emerald: #34D399;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --amber: #FBBF24;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --danger: #F87171;
+      --danger-soft: rgba(239, 68, 68, 0.18);
+      --hairline: rgba(255, 255, 255, 0.14);
+      font-family: var(--font-a11y);
+      font-size: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      transition: background 0.5s var(--ease-out), color 0.5s var(--ease-out);
+    }
+
+    /* Ambient paper grain overlay (fixed, pointer-events none) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0.028;
+      background-image: radial-gradient(#0F1F4B 0.65px, transparent 0.65px);
+      background-size: 18px 18px;
+    }
+    body.calm-mode::before { opacity: 0.03; background-image: radial-gradient(#fff 0.65px, transparent 0.65px); }
+
+    /* Ambient gradient glow behind hero */
+    .ambient-orb {
+      position: fixed;
+      width: 680px;
+      height: 680px;
+      border-radius: 999px;
+      filter: blur(110px);
+      opacity: 0.16;
+      pointer-events: none;
+      z-index: -1;
+      transition: opacity 0.6s var(--ease-out);
+    }
+    .orb-1 { background: #3B82F6; top: -220px; right: -160px; }
+    .orb-2 { background: #10B981; bottom: -260px; left: -180px; opacity: 0.1; }
+    body.calm-mode .orb-1 { opacity: 0.22; }
+
+    /* Floating Island Nav */
+    .island-nav-wrap {
+      position: sticky;
+      top: 18px;
+      z-index: 30;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+    }
+    .island-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 8px 10px 8px 18px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      box-shadow: 0 16px 40px -24px rgba(15, 31, 75, 0.28);
+      transition: all 0.5s var(--ease-out);
+      max-width: 100%;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    body.calm-mode .island-nav {
+      background: rgba(15, 26, 48, 0.86);
+      box-shadow: 0 18px 44px -20px rgba(0, 0, 0, 0.6);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0F1F4B, #1D4ED8);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--shell);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.35s var(--ease-out);
+      white-space: nowrap;
+    }
+    .nav-tab:hover { color: var(--ink); }
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(15, 31, 75, 0.08);
+    }
+    body.calm-mode .nav-tab.active { background: #1E3A8A; color: #fff; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-btn {
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.3s var(--ease-out), background 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+      white-space: nowrap;
+    }
+    .pill-btn:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .pill-btn.active-calm {
+      background: #059669;
+      color: #fff;
+      border-color: #059669;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 40px 24px 96px;
+    }
+
+    /* Double-Bezel Card Architecture */
+    .bezel {
+      background: var(--shell);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-outer);
+      padding: 7px;
+      transition: transform 0.55s var(--ease-out), box-shadow 0.55s var(--ease-out);
+    }
+    .bezel-inner {
+      background: var(--surface);
+      border-radius: var(--radius-inner);
+      padding: 28px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 18px 40px -30px rgba(15, 31, 75, 0.25);
+      height: 100%;
+    }
+    body.calm-mode .bezel-inner {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 50px -24px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Button-in-Button CTA */
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: #0F1F4B;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 8px 8px 24px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease-out), background 0.35s var(--ease-out);
+    }
+    body.calm-mode .cta-primary { background: #3B82F6; font-size: 17px; padding: 10px 10px 10px 28px; }
+    .cta-primary:hover { background: #1D4ED8; }
+    .cta-primary:active { transform: scale(0.97); }
+    .cta-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      transition: transform 0.35s var(--ease-out);
+    }
+    .cta-primary:hover .cta-arrow { transform: translate(2px, -2px) scale(1.06); }
+
+    .cta-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-out);
+    }
+    .cta-ghost:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Eyebrow & Typography */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+    }
+    h1.hero-title {
+      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.04;
+      margin-bottom: 18px;
+    }
+    h1.hero-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+      font-size: 1.1em;
+    }
+    .hero-sub {
+      font-size: 1.06rem;
+      color: var(--ink-muted);
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    /* Views */
+    .view { display: none; animation: viewIn 0.55s var(--ease-out) both; }
+    .view.active { display: block; }
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Editorial Split Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 32px;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    /* Interactive 3D tilt container */
+    .tilt-card {
+      transform-style: preserve-3d;
+      perspective: 1100px;
+    }
+
+    /* Form Controls */
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .field select, .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+    }
+    .field select:focus, .field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+    body.calm-mode .field select, body.calm-mode .field input {
+      font-size: 17px;
+      padding: 16px 18px;
+      border-width: 1.5px;
+    }
+
+    /* Bento Feature Strip */
+    .bento-strip {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+      margin-top: 32px;
+    }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+    .span-3 { grid-column: span 3; }
+    .span-7 { grid-column: span 7; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+
+    .kpi-num {
+      font-size: 2.3rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .kpi-label { font-size: 13px; color: var(--ink-muted); font-weight: 500; }
+
+    /* Scheme Cards */
+    .scheme-card {
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      transition: transform 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+      cursor: pointer;
+    }
+    .scheme-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .scheme-card.selected { border: 2px solid var(--primary); background: var(--surface); }
+    .match-ring {
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      flex-shrink: 0;
+    }
+
+    /* Checklist items */
+    .doc-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.25s var(--ease-out);
+    }
+    .doc-item.checked {
+      background: var(--emerald-soft);
+      border-color: rgba(5, 150, 105, 0.35);
+    }
+    .doc-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--ink-muted);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      color: #fff;
+      flex-shrink: 0;
+      transition: all 0.2s var(--ease-out);
+    }
+    .doc-item.checked .doc-check { background: var(--emerald); border-color: var(--emerald); }
+
+    /* Progress Rail */
+    .progress-bar-bg {
+      height: 8px;
+      background: var(--shell);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 20px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.5s var(--ease-out);
+    }
+
+    /* Jargon Chip */
+    .jargon-btn {
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(29, 78, 216, 0.1);
+      color: var(--primary);
+      border: none;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    body.calm-mode .jargon-btn { background: rgba(96, 165, 250, 0.2); color: #93C5FD; }
+
+    /* Timeline */
+    .stage-row {
+      display: flex;
+      gap: 16px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--hairline);
+      margin-bottom: 12px;
+      background: var(--bg);
+      align-items: flex-start;
+      transition: all 0.3s var(--ease-out);
+    }
+    .stage-row.done { background: var(--emerald-soft); border-color: rgba(5, 150, 105, 0.3); }
+    .stage-row.current { background: var(--amber-soft); border-color: rgba(217, 119, 6, 0.4); }
+    .stage-row.defect { background: var(--danger-soft); border-color: rgba(220, 38, 38, 0.45); }
+    .stage-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+      background: var(--shell);
+    }
+    .stage-row.done .stage-dot { background: var(--emerald); color: #fff; }
+    .stage-row.current .stage-dot { background: var(--amber); color: #fff; }
+    .stage-row.defect .stage-dot { background: var(--danger); color: #fff; }
+
+    /* Co-Pilot Panel */
+    .copilot-panel {
+      background: #0F1F4B;
+      color: #F8FAFC;
+      border-radius: var(--radius-inner);
+      padding: 24px;
+    }
+    .copilot-tip {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      transition: background 0.25s var(--ease-out);
+    }
+    .copilot-tip.highlight {
+      background: rgba(59, 130, 246, 0.28);
+      border-color: #60A5FA;
+    }
+
+    /* Calm Guided Overlay Card */
+    .calm-banner {
+      display: none;
+      margin-bottom: 24px;
+      padding: 14px 20px;
+      border-radius: 16px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6EE7B7;
+      font-weight: 700;
+      font-size: 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    body.calm-mode .calm-banner { display: flex; }
+
+    /* Responsive Mobile Collapse */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .span-5, .span-4, .span-3, .span-7, .span-8 { grid-column: span 12; }
+      .island-nav { border-radius: 22px; padding: 12px; }
+      .bezel-inner { padding: 20px; }
+      .scheme-card { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
+  <!-- Floating Island Navigation -->
+  <div class="island-nav-wrap">
+    <nav class="island-nav" aria-label="Primary Navigation">
+      <div class="brand">
+        <div class="brand-mark">N</div>
+        <span>NSP Citizen</span>
+      </div>
+      <div class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-view="home" id="tab-home">1. Discover</button>
+        <button class="nav-tab" data-view="eligibility" id="tab-elig">2. Checklist</button>
+        <button class="nav-tab" data-view="form" id="tab-form">3. Smart Form</button>
+        <button class="nav-tab" data-view="tracker" id="tab-track">4. Live Tracker</button>
+      </div>
+      <div class="nav-actions">
+        <button class="pill-btn" id="lang-btn" title="Switch language">EN · हिं · தமிழ்</button>
+        <button class="pill-btn" id="calm-btn" title="Toggle Calm / Senior High-Contrast Mode">Calm Mode: OFF</button>
+      </div>
+    </nav>
+  </div>
+
+  <main class="container">
+    <div class="calm-banner" id="calm-banner">
+      <span>Calm / Senior Guided Mode Active — AAA High Contrast, Larger Type &amp; Plain Language Enabled</span>
+      <button class="pill-btn" id="speak-btn" style="background:#059669;color:#fff;border:none;">Read Page Aloud</button>
+    </div>
+
+    <!-- VIEW 1: HOME / TASK-FIRST DASHBOARD -->
+    <section class="view active" id="view-home">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow"><span class="pulse-dot"></span> <span data-i18n="eyebrow">Official Portal · Reimagined for 10M+ Students</span></div>
+          <h1 class="hero-title" data-i18n="heroTitle">Scholarships without the <em>bureaucratic</em> maze.</h1>
+          <p class="hero-sub" data-i18n="heroSub">No Ministry guesswork. No 40-page PDFs. Answer four quick questions to match with Central, AICTE, UGC, and State grants—with pre-flight document checks and live PFMS tracking.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+            <button class="cta-primary" data-goto="eligibility">
+              <span data-i18n="ctaFind">See Matched Scholarships</span>
+              <span class="cta-arrow">↗</span>
+            </button>
+            <button class="cta-ghost" data-goto="tracker" data-i18n="ctaTrack">Track Existing Application</button>
+          </div>
+        </div>
+
+        <div class="bezel tilt-card" id="tilt-finder">
+          <div class="bezel-inner">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+              <div>
+                <div style="font-weight:800;font-size:17px;">30-Second Eligibility Finder</div>
+                <div style="font-size:12px;color:var(--ink-muted);">Zero login required · Updates matches instantly</div>
+              </div>
+              <span style="font-size:12px;font-weight:800;color:var(--emerald);background:var(--emerald-soft);padding:5px 10px;border-radius:999px;" id="match-count-pill">3 Matches</span>
+            </div>
+
+            <div class="field">
+              <label for="f-edu"><span>Education Level</span></label>
+              <select id="f-edu">
+                <option value="ug">Undergraduate (B.Tech / B.A. / B.Sc)</option>
+                <option value="school">School (Class 9 to 12)</option>
+                <option value="pg">Postgraduate / PhD</option>
+                <option value="diploma">ITI / Diploma / Technical</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-state"><span>Domicile State</span></label>
+              <select id="f-state">
+                <option value="uk">Uttarakhand</option>
+                <option value="up">Uttar Pradesh</option>
+                <option value="mh">Maharashtra</option>
+                <option value="tn">Tamil Nadu</option>
+                <option value="all">All India / Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-inc"><span>Annual Family Income</span></label>
+              <select id="f-inc">
+                <option value="low">Under ₹2.5 Lakh</option>
+                <option value="mid">₹2.5 Lakh – ₹8 Lakh</option>
+                <option value="high">Above ₹8 Lakh (Merit only)</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom:18px;">
+              <label for="f-cat"><span>Category / Group</span></label>
+              <select id="f-cat">
+                <option value="all">All Eligible Groups</option>
+                <option value="minority">Minority Community</option>
+                <option value="scst">SC / ST / OBC</option>
+                <option value="women">Women in STEM (Pragati)</option>
+              </select>
+            </div>
+            <button class="cta-primary" style="width:100%;justify-content:space-between;" data-goto="eligibility">
+              <span>Show My Eligible Schemes</span>
+              <span class="cta-arrow">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bento Impact Strip -->
+      <div class="bento-strip">
+        <div class="bezel span-4">
+          <div class="bezel-inner">
+            <div class="kpi-num">7+ → 3</div>
+            <div class="kpi-label"><strong>Clicks to apply</strong> — replacing Ministry-first menus with a direct task hub.</div>
+          </div>
+        </div>
+        <div class="bezel span-4">
+          <div class="bezel-inner">
+            <div class="kpi-num">100%</div>
+            <div class="kpi-label"><strong>Auto-saved progress</strong> — zero lost forms from sudden session timeouts.</div>
+          </div>
+        </div>
+        <div class="bezel span-4">
+          <div class="bezel-inner">
+            <div class="kpi-num">AAA</div>
+            <div class="kpi-label"><strong>Calm / Senior Mode</strong> — Atkinson Hyperlegible + daylight high-contrast reading.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ELIGIBILITY & PRE-FLIGHT CHECKLIST -->
+    <section class="view" id="view-eligibility">
+      <div style="margin-bottom:24px;">
+        <div class="eyebrow"><span class="pulse-dot"></span> Step 1 of 3 · Pre-Flight Verification</div>
+        <h2 style="font-size:2rem;font-weight:800;letter-spacing:-0.03em;">Matched Scholarships &amp; Document Readiness</h2>
+        <p style="color:var(--ink-muted);">Check off required documents <strong>before</strong> opening the application so you never get blocked 20 minutes into the form.</p>
+      </div>
+
+      <div class="bento-strip" style="margin-top:0;">
+        <div class="bezel span-7">
+          <div class="bezel-inner">
+            <div style="font-weight:800;font-size:16px;margin-bottom:14px;">Your Best Matches</div>
+            <div id="scheme-list"></div>
+          </div>
+        </div>
+
+        <div class="bezel span-5">
+          <div class="bezel-inner">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="font-weight:800;font-size:16px;">Pre-Flight Checklist</div>
+              <span style="font-size:12px;font-weight:800;color:var(--emerald);" id="doc-progress-label">2 / 4 Ready</span>
+            </div>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="doc-progress-bar" style="width:50%;"></div></div>
+            <div id="doc-list"></div>
+            <div style="margin-top:16px;">
+              <button class="cta-primary" style="width:100%;justify-content:space-between;" data-goto="form">
+                <span>Start Auto-Saved Application</span>
+                <span class="cta-arrow">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: SMART PROGRESSIVE FORM + CITIZEN CO-PILOT -->
+    <section class="view" id="view-form">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:24px;">
+        <div>
+          <div class="eyebrow"><span class="pulse-dot"></span> Step 2 of 3 · Auto-Saved Smart Form</div>
+          <h2 style="font-size:2rem;font-weight:800;letter-spacing:-0.03em;">Identity &amp; Bank Verification (OTR)</h2>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:var(--emerald);background:var(--emerald-soft);padding:8px 14px;border-radius:999px;" id="autosave-badge">
+          ✓ All changes auto-saved locally
+        </div>
+      </div>
+
+      <div class="bento-strip" style="margin-top:0;">
+        <div class="bezel span-7">
+          <div class="bezel-inner">
+            <div class="field">
+              <label for="inp-otr">
+                <span>One Time Registration (OTR) ID</span>
+                <button type="button" class="jargon-btn" data-term="otr">What is OTR?</button>
+              </label>
+              <input id="inp-otr" type="text" value="NSP-OTR-2026-884120" />
+            </div>
+            <div class="field">
+              <label for="inp-bank">
+                <span>Bank Account (Aadhaar-Seeded)</span>
+                <button type="button" class="jargon-btn" data-term="npci">What is NPCI Seeding?</button>
+              </label>
+              <input id="inp-bank" type="text" value="3904 2210 8841" />
+              <div style="font-size:12px;font-weight:700;color:var(--emerald);margin-top:5px;" id="bank-status">✓ NPCI Mapper Active — State Bank of India, Roorkee</div>
+            </div>
+            <div class="field">
+              <label for="inp-aishe">
+                <span>Institute Code (AISHE ID)</span>
+                <button type="button" class="jargon-btn" data-term="ino">Who is my INO?</button>
+              </label>
+              <input id="inp-aishe" type="text" value="U-0560 — IIT Roorkee" />
+            </div>
+            <div class="field">
+              <label for="inp-income">
+                <span>Annual Income Certificate Number</span>
+                <button type="button" class="jargon-btn" data-term="pfms">How does PFMS pay me?</button>
+              </label>
+              <input id="inp-income" type="text" value="UK/INC/2026/019482" />
+            </div>
+            <button class="cta-primary" style="margin-top:8px;" data-goto="tracker">
+              <span>Lock &amp; Submit Application</span>
+              <span class="cta-arrow">↗</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bezel span-5">
+          <div class="copilot-panel">
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;color:#60A5FA;margin-bottom:6px;">Creative Bonus · Built-In</div>
+            <div style="font-size:20px;font-weight:800;margin-bottom:6px;">Citizen Co-Pilot</div>
+            <p style="font-size:13px;color:#CBD5E1;">Click any blue <strong>"What is…?"</strong> pill on the form to translate government jargon into plain language.</p>
+            <div class="copilot-tip" id="tip-otr">
+              <strong>OTR (One Time Registration)</strong>
+              <p style="font-size:13px;color:#CBD5E1;margin-top:4px;">Your permanent 14-digit student ID generated once via Aadhaar e-KYC. Reuse it every year for fresh or renewal scholarships.</p>
+            </div>
+            <div class="copilot-tip" id="tip-npci">
+              <strong>NPCI Aadhaar Seeding</strong>
+              <p style="font-size:13px;color:#CBD5E1;margin-top:4px;">Tells the bank which account should receive Direct Benefit Transfer (DBT) money. Check status at your bank or USSD *99*99#.</p>
+            </div>
+            <div class="copilot-tip" id="tip-ino">
+              <strong>INO (Institute Nodal Officer)</strong>
+              <p style="font-size:13px;color:#CBD5E1;margin-top:4px;">Your college's scholarship verification officer. They approve your bonafide certificate before forwarding your file to the State/District.</p>
+            </div>
+            <div class="copilot-tip" id="tip-pfms">
+              <strong>PFMS (Public Financial Management System)</strong>
+              <p style="font-size:13px;color:#CBD5E1;margin-top:4px;">The government's payment rail that sends scholarship funds straight into your seeded bank account—zero middlemen.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: LIVE 5-STAGE TRACKER -->
+    <section class="view" id="view-tracker">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:24px;">
+        <div>
+          <div class="eyebrow"><span class="pulse-dot"></span> Step 3 of 3 · Transparent Civic Tracking</div>
+          <h2 style="font-size:2rem;font-weight:800;letter-spacing:-0.03em;">Live 5-Stage &amp; PFMS Disbursal Tracker</h2>
+          <p style="color:var(--ink-muted);">Application ID: <strong>NSP2026UT0049128</strong> · Post-Matric Scholarship (₹25,000/yr)</p>
+        </div>
+        <button class="cta-ghost" id="simulate-defect-btn">Simulate INO Defect Flow</button>
+      </div>
+
+      <div class="bento-strip" style="margin-top:0;">
+        <div class="bezel span-8">
+          <div class="bezel-inner" id="timeline-container"></div>
+        </div>
+        <div class="bezel span-4">
+          <div class="bezel-inner">
+            <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-muted);">Current File Owner</div>
+            <div style="font-size:20px;font-weight:800;margin:8px 0;" id="owner-name">District Scholarship Office, Haridwar</div>
+            <p style="font-size:14px;color:var(--ink-muted);margin-bottom:16px;" id="owner-desc">Your file is within its 14-day SLA window. No action is needed from you right now.</p>
+            <div style="padding:14px;border-radius:14px;background:var(--emerald-soft);font-size:13px;font-weight:700;color:var(--emerald);" id="pfms-pill">
+              ✓ PFMS Bank Ready · SBI ending 8841
+            </div>
+            <button class="cta-primary" id="fix-defect-btn" style="display:none;width:100%;justify-content:space-between;margin-top:16px;">
+              <span>1-Click Fix &amp; Resubmit</span>
+              <span class="cta-arrow">✓</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SCHEMES = [
+      { id: 's1', name: 'Post-Matric Scholarship for Minorities (Central)', amount: '₹25,000 / yr', deadline: '15 Jan 2027', match: 98, edu: ['ug','pg','diploma','school'], inc: ['low','mid'], cat: ['all','minority'] },
+      { id: 's2', name: 'AICTE Pragati / Saksham Technical Scholarship', amount: '₹50,000 / yr', deadline: '21 Jan 2027', match: 94, edu: ['ug','diploma'], inc: ['low','mid','high'], cat: ['all','women','scst'] },
+      { id: 's3', name: 'State Merit-cum-Means Higher Education Grant', amount: '₹18,000 / yr', deadline: '28 Jan 2027', match: 89, edu: ['ug','pg','school'], inc: ['low'], cat: ['all','scst','minority'] },
+      { id: 's4', name: 'National Means-cum-Merit School Scholarship', amount: '₹12,000 / yr', deadline: '02 Feb 2027', match: 92, edu: ['school'], inc: ['low'], cat: ['all','scst'] }
+    ];
+
+    const DOCS = [
+      { id: 'd1', title: 'Aadhaar Card (linked to active mobile)', note: 'Used for instant OTR e-KYC', checked: true },
+      { id: 'd2', title: 'Bank Account (NPCI Aadhaar-seeded)', note: 'Direct Benefit Transfer ready', checked: true },
+      { id: 'd3', title: 'Family Income Certificate', note: 'Issued by Tehsildar / valid FY 2025–26', checked: false },
+      { id: 'd4', title: 'Bonafide Student Certificate (PDF < 200KB)', note: 'Signed by college/school principal', checked: false }
+    ];
+
+    const I18N = {
+      en: { eyebrow: 'Official Portal · Reimagined for 10M+ Students', ctaFind: 'See Matched Scholarships', ctaTrack: 'Track Existing Application' },
+      hi: { eyebrow: 'आधिकारिक पोर्टल · 1 करोड़+ छात्रों के लिए सरल', ctaFind: 'योग्य छात्रवृत्तियाँ देखें', ctaTrack: 'आवेदन की स्थिति जांचें' },
+      ta: { eyebrow: 'அதிகாரப்பூர்வ தளம் · 1 கோடி+ மாணவர்களுக்காக', ctaFind: 'தகுதியான உதவித்தொகைகளைப் பார்க்கவும்', ctaTrack: 'விண்ணப்ப நிலையைக் கண்காணிக்கவும்' }
+    };
+    const LANGS = ['en', 'hi', 'ta'];
+    let langIdx = 0;
+    let selectedScheme = 's1';
+    let defectSimulated = false;
+
+    function switchView(name) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('view-' + name).classList.add('active');
+      const tab = document.querySelector(`.nav-tab[data-view="${name}"]`);
+      if (tab) tab.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-view]').forEach(el => {
+      el.addEventListener('click', () => switchView(el.dataset.view));
+    });
+    document.querySelectorAll('[data-goto]').forEach(el => {
+      el.addEventListener('click', () => switchView(el.dataset.goto));
+    });
+
+    function renderSchemes() {
+      const edu = document.getElementById('f-edu').value;
+      const inc = document.getElementById('f-inc').value;
+      const cat = document.getElementById('f-cat').value;
+      const matched = SCHEMES.filter(s => s.edu.includes(edu) && s.inc.includes(inc) && (cat === 'all' || s.cat.includes(cat)));
+      const list = matched.length ? matched : [SCHEMES[1]];
+      document.getElementById('match-count-pill').textContent = `${list.length} Match${list.length > 1 ? 'es' : ''}`;
+      const wrap = document.getElementById('scheme-list');
+      wrap.innerHTML = list.map(s => `
+        <div class="scheme-card ${selectedScheme === s.id ? 'selected' : ''}" data-sid="${s.id}">
+          <div>
+            <div style="font-weight:800;font-size:16px;margin-bottom:4px;">${s.name}</div>
+            <div style="font-size:13px;color:var(--ink-muted);">${s.amount} · Closes ${s.deadline}</div>
+          </div>
+          <div class="match-ring">${s.match}%</div>
+        </div>
+      `).join('');
+      wrap.querySelectorAll('.scheme-card').forEach(c => {
+        c.addEventListener('click', () => { selectedScheme = c.dataset.sid; renderSchemes(); });
+      });
+    }
+
+    ['f-edu', 'f-state', 'f-inc', 'f-cat'].forEach(id => {
+      document.getElementById(id).addEventListener('change', renderSchemes);
+    });
+
+    function renderDocs() {
+      const wrap = document.getElementById('doc-list');
+      wrap.innerHTML = DOCS.map(d => `
+        <div class="doc-item ${d.checked ? 'checked' : ''}" data-did="${d.id}">
+          <div class="doc-check">${d.checked ? '✓' : ''}</div>
+          <div>
+            <div style="font-weight:700;font-size:14px;">${d.title}</div>
+            <div style="font-size:12px;color:var(--ink-muted);">${d.note}</div>
+          </div>
+        </div>
+      `).join('');
+      const done = DOCS.filter(d => d.checked).length;
+      document.getElementById('doc-progress-label').textContent = `${done} / ${DOCS.length} Ready`;
+      document.getElementById('doc-progress-bar').style.width = `${(done / DOCS.length) * 100}%`;
+      wrap.querySelectorAll('.doc-item').forEach(el => {
+        el.addEventListener('click', () => {
+          const item = DOCS.find(x => x.id === el.dataset.did);
+          item.checked = !item.checked;
+          renderDocs();
+        });
+      });
+    }
+
+    function renderTimeline() {
+      const wrap = document.getElementById('timeline-container');
+      const stages = defectSimulated ? [
+        { cls: 'done', icon: '✓', title: '1. Application Submitted & OTR Locked', meta: '12 Dec 2026 · Aadhaar e-KYC verified automatically' },
+        { cls: 'defect', icon: '!', title: '2. Action Needed: Bonafide Certificate Blurry', meta: 'INO flagged a minor scan defect. Re-upload a clear PDF in 1 click without losing your form.' },
+        { cls: '', icon: '3', title: '3. District / State Nodal Officer (DNO) Review', meta: 'Paused until defect is cleared' },
+        { cls: '', icon: '4', title: '4. Merit List & Ministry Sanction', meta: 'Estimated mid-January 2027' },
+        { cls: '', icon: '5', title: '5. PFMS Direct Bank Transfer (₹25,000)', meta: 'Bank Ready · NPCI Aadhaar-seeded SBI account' }
+      ] : [
+        { cls: 'done', icon: '✓', title: '1. Application Submitted & OTR Locked', meta: '12 Dec 2026 · Aadhaar e-KYC verified automatically' },
+        { cls: 'done', icon: '✓', title: '2. Institute Nodal Officer (INO) Verification', meta: '18 Dec 2026 · Approved by IIT Roorkee Scholarship Cell' },
+        { cls: 'current', icon: '3', title: '3. District / State Nodal Officer (DNO) Review', meta: 'In Progress · Expected by 04 Jan 2027 (SLA: 14 working days)' },
+        { cls: '', icon: '4', title: '4. Merit List & Ministry Sanction', meta: 'Upcoming · Estimated mid-January 2027' },
+        { cls: '', icon: '5', title: '5. PFMS Direct Bank Transfer (₹25,000)', meta: 'Bank Ready · NPCI Aadhaar-seeded SBI account' }
+      ];
+      wrap.innerHTML = stages.map(s => `
+        <div class="stage-row ${s.cls}">
+          <div class="stage-dot">${s.icon}</div>
+          <div>
+            <div style="font-weight:800;font-size:15px;">${s.title}</div>
+            <div style="font-size:13px;color:var(--ink-muted);margin-top:2px;">${s.meta}</div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('owner-name').textContent = defectSimulated ? 'Your Action Needed (Student)' : 'District Scholarship Office, Haridwar';
+      document.getElementById('owner-desc').textContent = defectSimulated ? 'Re-upload your Bonafide PDF to instantly resume verification at the front of the queue.' : 'Your file is within its 14-day SLA window. No action is needed from you right now.';
+      document.getElementById('fix-defect-btn').style.display = defectSimulated ? 'inline-flex' : 'none';
+      document.getElementById('simulate-defect-btn').textContent = defectSimulated ? 'Reset Normal Timeline' : 'Simulate INO Defect Flow';
+    }
+
+    document.getElementById('simulate-defect-btn').addEventListener('click', () => {
+      defectSimulated = !defectSimulated;
+      renderTimeline();
+    });
+    document.getElementById('fix-defect-btn').addEventListener('click', () => {
+      defectSimulated = false;
+      renderTimeline();
+    });
+
+    // Jargon Co-Pilot highlight
+    document.querySelectorAll('.jargon-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.copilot-tip').forEach(t => t.classList.remove('highlight'));
+        const target = document.getElementById('tip-' + btn.dataset.term);
+        if (target) {
+          target.classList.add('highlight');
+          target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    });
+
+    // Auto-save simulation to localStorage
+    let saveTimer;
+    ['inp-otr', 'inp-bank', 'inp-aishe', 'inp-income'].forEach(id => {
+      const el = document.getElementById(id);
+      const saved = localStorage.getItem('nsp_' + id);
+      if (saved) el.value = saved;
+      el.addEventListener('input', () => {
+        const badge = document.getElementById('autosave-badge');
+        badge.textContent = 'Saving draft…';
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          localStorage.setItem('nsp_' + id, el.value);
+          badge.textContent = '✓ Auto-saved just now';
+        }, 450);
+      });
+    });
+
+    // Calm / Senior Mode Toggle
+    document.getElementById('calm-btn').addEventListener('click', () => {
+      const on = document.body.classList.toggle('calm-mode');
+      const btn = document.getElementById('calm-btn');
+      btn.classList.toggle('active-calm', on);
+      btn.textContent = on ? 'Calm Mode: ON' : 'Calm Mode: OFF';
+    });
+
+    // Read Aloud (Web Speech API)
+    document.getElementById('speak-btn').addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const text = 'National Scholarship Portal, Calm Mode. Step 1: check your scholarship matches. Step 2: verify your documents before starting. Step 3: apply with automatic saving.';
+      window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+    });
+
+    // Language Switcher
+    document.getElementById('lang-btn').addEventListener('click', () => {
+      langIdx = (langIdx + 1) % LANGS.length;
+      const dict = I18N[LANGS[langIdx]];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+    });
+
+    // Subtle 3D tilt on desktop hero card (disabled in Calm Mode or reduced motion)
+    const tiltCard = document.getElementById('tilt-finder');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced && tiltCard) {
+      tiltCard.addEventListener('mousemove', e => {
+        if (document.body.classList.contains('calm-mode')) return;
+        const r = tiltCard.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        tiltCard.style.transform = `perspective(1100px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+      });
+      tiltCard.addEventListener('mouseleave', () => {
+        tiltCard.style.transform = 'perspective(1100px) rotateY(0deg) rotateX(0deg)';
+      });
+    }
+
+    renderSchemes();
+    renderDocs();
+    renderTimeline();
+  </script>
+</body>
+</html>
