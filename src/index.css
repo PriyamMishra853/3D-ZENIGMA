@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+:root {
+  --ss-navy: #0B1F4D;
+  --ss-navy-deep: #071533;
+  --ss-blue: #1457D9;
+  --ss-blue-hover: #0F46B3;
+  --ss-saffron: #F59E0B;
+  --ss-saffron-soft: #FEF3C7;
+  --ss-green: #15803D;
+  --ss-green-soft: #DCFCE7;
+  --ss-red: #B91C1C;
+  --ss-red-soft: #FEE2E2;
+  --ss-bg: #F7F9FC;
+  --ss-surface: #FFFFFF;
+  --ss-border: #D8E0EE;
+  --ss-text: #0B1F4D;
+  --ss-muted: #475569;
+  --ss-font-scale: 1;
+  --ss-saturation: 1;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Noto Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: calc(16px * var(--ss-font-scale));
+    background-color: var(--ss-bg);
+    color: var(--ss-text);
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    font-size: 1.125rem; /* 18px base readability */
+    line-height: 1.6;
+    background-color: var(--ss-bg);
+    color: var(--ss-text);
+    filter: saturate(var(--ss-saturation));
+  }
+
+  button, a, select, input, textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ss-saffron);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Accessibility Mode Classes */
+html.a11y-high-contrast {
+  --ss-bg: #000000;
+  --ss-surface: #0D0D0D;
+  --ss-text: #FFFFFF;
+  --ss-muted: #FDE047;
+  --ss-border: #FFFFFF;
+  --ss-blue: #3B82F6;
+  --ss-navy: #FFFFFF;
+}
+
+html.a11y-high-contrast body,
+html.a11y-high-contrast section,
+html.a11y-high-contrast header,
+html.a11y-high-contrast footer,
+html.a11y-high-contrast .ss-card {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+}
+
+html.a11y-invert {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+html.a11y-invert img,
+html.a11y-invert video,
+html.a11y-invert canvas {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+html.a11y-highlight-links a,
+html.a11y-highlight-links button[role="link"] {
+  text-decoration: underline !important;
+  text-decoration-thickness: 3px !important;
+  text-underline-offset: 4px !important;
+  background-color: #FEF08A !important;
+  color: #0B1F4D !important;
+  padding: 0 4px !important;
+  border-radius: 4px !important;
+}
+
+html.a11y-hide-images img {
+  opacity: 0.08 !important;
+  filter: grayscale(1) blur(2px) !important;
+}
+
+html.a11y-big-cursor,
+html.a11y-big-cursor * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24'%3E%3Cpath fill='%230B1F4D' stroke='%23F59E0B' stroke-width='1.5' d='M5 3l14 9-6.5 1.5L10 20z'/%3E%3C/svg%3E") 4 2, auto !important;
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.ss-card {
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px -12px rgba(11, 31, 77, 0.09);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.ss-card:hover {
+  box-shadow: 0 18px 40px -14px rgba(11, 31, 77, 0.14);
+}
+
+.ss-touch-target {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+.ss-glass-dock {
+  background: rgba(11, 31, 77, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 16px 40px rgba(7, 21, 51, 0.35);
+}
+
+/* Subtle dot grid backdrop for flat/editorial contrast */
+.ss-dot-grid {
+  background-image: radial-gradient(rgba(11, 31, 77, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #EDF2F8;
+}
+::-webkit-scrollbar-thumb {
+  background: #94A3B8;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0B1F4D;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 9999;
+  background: var(--ss-navy);
+  color: #FFFFFF;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  border: 2px solid var(--ss-saffron);
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Print clean rules */
+@media print {
+  .ss-glass-dock, header, .no-print { display: none !important; }
+}
