@@ -11,9 +11,9 @@
   --ss-green-soft: #DCFCE7;
   --ss-red: #B91C1C;
   --ss-red-soft: #FEE2E2;
-  --ss-bg: #F7F9FC;
+  --ss-bg: #F4F7FC;
   --ss-surface: #FFFFFF;
-  --ss-border: #D8E0EE;
+  --ss-border: #D4DEED;
   --ss-text: #0B1F4D;
   --ss-muted: #475569;
   --ss-font-scale: 1;
@@ -29,16 +29,22 @@
     color: var(--ss-text);
   }
 
+  /* NOTE: Do NOT apply filter on body/html by default — CSS filter creates a containing block
+     that breaks position: fixed elements (Quick Task Dock, Header, Modals, AI button). */
   body {
     margin: 0;
     padding: 0;
     min-height: 100vh;
     overflow-x: clip;
-    font-size: 1.125rem; /* 18px base readability */
-    line-height: 1.6;
+    font-size: 1rem;
+    line-height: 1.65;
     background-color: var(--ss-bg);
     color: var(--ss-text);
-    filter: saturate(var(--ss-saturation));
+  }
+
+  html[lang="hi"] body {
+    font-family: 'Noto Sans Devanagari', 'Noto Sans', sans-serif;
+    line-height: 1.75;
   }
 
   button, a, select, input, textarea {
@@ -47,13 +53,21 @@
 
   :focus-visible {
     outline: 3px solid var(--ss-saffron);
-    outline-offset: 3px;
+    outline-offset: 2px;
     border-radius: 6px;
   }
 }
 
 .font-mono-tech {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Saturation only applies when user explicitly changes it, scoped to main content wrapper */
+.a11y-sat-wrap {
+  filter: saturate(var(--ss-saturation));
+}
+.a11y-sat-wrap[data-sat-default="true"] {
+  filter: none;
 }
 
 /* Accessibility Mode Classes */
@@ -77,7 +91,7 @@ html.a11y-high-contrast .ss-card {
   border-color: #FFFFFF !important;
 }
 
-html.a11y-invert {
+html.a11y-invert .a11y-sat-wrap {
   filter: invert(1) hue-rotate(180deg);
 }
 
@@ -113,48 +127,120 @@ html.a11y-big-cursor * {
   html {
     scroll-behavior: auto !important;
   }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .ss-marquee-track,
+  .ss-marquee-track-reverse,
+  .ss-video-bg-orb {
+    animation: none !important;
   }
 }
 
 .ss-card {
   background: var(--ss-surface);
   border: 1px solid var(--ss-border);
-  border-radius: 20px;
-  box-shadow: 0 10px 30px -12px rgba(11, 31, 77, 0.09);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px -10px rgba(11, 31, 77, 0.08);
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .ss-card:hover {
-  box-shadow: 0 18px 40px -14px rgba(11, 31, 77, 0.14);
+  box-shadow: 0 16px 36px -12px rgba(11, 31, 77, 0.14);
+}
+
+.ss-glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 16px 40px -16px rgba(11, 31, 77, 0.14);
+}
+
+.ss-glass-dark {
+  background: rgba(7, 21, 51, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .ss-touch-target {
-  min-height: 48px;
-  min-width: 48px;
+  min-height: 44px;
+  min-width: 44px;
 }
 
 .ss-glass-dock {
   background: rgba(11, 31, 77, 0.94);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow: 0 16px 40px rgba(7, 21, 51, 0.35);
 }
 
-/* Subtle dot grid backdrop for flat/editorial contrast */
+/* Official subtle government tricolor hairline */
+.ss-tricolor-bar {
+  height: 3px;
+  background: linear-gradient(90deg, #FF9933 0%, #FF9933 33.3%, #FFFFFF 33.3%, #FFFFFF 66.6%, #138808 66.6%, #138808 100%);
+}
+
+/* Dual-row Partner Marquee */
+@keyframes ss-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes ss-marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.ss-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ss-marquee 34s linear infinite;
+}
+
+.ss-marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: ss-marquee-reverse 38s linear infinite;
+}
+
+.ss-marquee-wrap:hover .ss-marquee-track,
+.ss-marquee-wrap:hover .ss-marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+/* Subtle kinetic storyline backdrop orbs (muted video-like atmosphere) */
+@keyframes ss-ambient-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, -3%, 0) scale(1.08); }
+}
+
+.ss-video-bg-orb {
+  animation: ss-ambient-drift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Pulsing map dots */
+@keyframes ss-pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.9; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+.ss-pulse-ring {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: ss-pulse-ring 2.2s ease-out infinite;
+}
+
+/* Subtle dot grid backdrop */
 .ss-dot-grid {
-  background-image: radial-gradient(rgba(11, 31, 77, 0.09) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(11, 31, 77, 0.08) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
 /* Custom thin scrollbars */
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
 }
 ::-webkit-scrollbar-track {
   background: #EDF2F8;
@@ -185,7 +271,6 @@ html.a11y-big-cursor * {
   top: 16px;
 }
 
-/* Print clean rules */
 @media print {
   .ss-glass-dock, header, .no-print { display: none !important; }
 }
