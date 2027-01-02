@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   X,
   PhoneCall,
@@ -27,6 +27,15 @@ export const GuidedFormModal: React.FC<GuidedFormModalProps> = ({ serviceId, onC
   const [details, setDetails] = useState('');
   const [otp, setOtp] = useState('482910');
   const [requestId, setRequestId] = useState('');
+
+  // Reset to mandatory red 1930 safety fork whenever Chakshu Fraud or RICWIN opens
+  useEffect(() => {
+    if (!serviceId) return;
+    setStep(serviceId === 'chakshu-fraud' || serviceId === 'ricwin-intl' ? 'safety' : 'details');
+    setSuspect('');
+    setDetails('');
+    setRequestId('');
+  }, [serviceId]);
 
   if (!service) return null;
 

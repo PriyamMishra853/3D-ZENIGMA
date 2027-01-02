@@ -61,7 +61,7 @@ export const AUDIT_ISSUES: AuditIssue[] = [
     severity: 'High',
     finding: 'Rich portals risk excluding low-vision users, older hardware, or people with vestibular sensitivity.',
     fix: 'Full 9-tool Accessibility panel + one-tap Simple Mode that disables 3D/motion automatically when prefers-reduced-motion is set.',
-    impact: 'Meets WCAG 2.2 AA targets with 48px+ touch targets and keyboard focus rings.',
+    impact: 'Meets WCAG 2.2 AA targets with 44px+ touch targets and keyboard focus rings.',
   },
 ];
 
@@ -100,7 +100,7 @@ export const BEFORE_AFTER_ITEMS = [
   },
   {
     id: 'ba-awareness',
-    title: 'Keep Yourself Aware (16+ Scam Guides)',
+    title: 'Keep Yourself Aware (17 Scam Guides)',
     originalImage: '/images/original/original-awareness.jpg',
     newImage: '/images/banners/banner-ceir.jpg',
     beforePoints: [
@@ -109,7 +109,7 @@ export const BEFORE_AFTER_ITEMS = [
     ],
     afterPoints: [
       'Tactile horizontal awareness shelf with category pills and instant modal preview',
-      'All 16+ guides (English & Hindi Tales of Sanchar Sakhi included) preserved',
+      'All 17 guides (English & Hindi Tales of Sanchar Sakhi included) preserved',
     ],
   },
   {

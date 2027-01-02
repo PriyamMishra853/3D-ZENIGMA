@@ -1,85 +1,112 @@
 # Sanchar Saathi — “One Phone, One Day” 3D Redesign
 
-**Zenigma · IIT Roorkee · Government Websites: A Digital Makeover**  
+**Zenigma · IIT Roorkee (Design Studio / E-Cell) · Government Websites: A Digital Makeover**  
 **Target Portal:** [sancharsaathi.gov.in](https://sancharsaathi.gov.in/) (Department of Telecommunications, Ministry of Communications, Government of India)  
-**Repository:** [github.com/PriyamMishra853/3D-ZENIGMA](https://github.com/PriyamMishra853/3D-ZENIGMA)
+**Repository:** [github.com/PriyamMishra853/3D-ZENIGMA](https://github.com/PriyamMishra853/3D-ZENIGMA)  
+**Live Deployment:** `[Paste live Vercel URL here]` (`vercel.json` configured)
 
 ---
 
 ## Core Concept: “One Phone, One Day”
 
-One consistent 3D smartphone stays with the visitor while they scroll through a single day in the life of **Meera** (a college student) and **Dadaji** (a first-time senior user). Every everyday problem they encounter maps to one Sanchar Saathi service — with camera zooms, clear proof numbers, and an instant action button.
+One consistent 3D smartphone stays with the visitor while scrolling through a single day in the life of **Meera** (a college student) and **Dadaji** (a first-time senior user). Every everyday telecom problem maps directly to a Sanchar Saathi service — with camera zooms, clear proof counters, and an instant action button.
 
-Three design rules ensure storytelling never slows down urgent tasks:
-1. **Sticky Quick Task Dock** (`Report Fraud`, `Block Phone`, `My Numbers`, `Check IMEI`, `UX Study`) reaches every critical task in one tap from Frame 1.
-2. **Simple Mode** turns off 3D and motion and displays crisp high-contrast static visuals; it activates automatically when `prefers-reduced-motion` is enabled.
-3. **Repeatable 4-Beat Structure** for every scene: *Problem → Zoom → Proof Number → Action Button*.
+Three UX guardrails ensure storytelling never slows urgent tasks:
+1. **Sticky Quick Task Dock** (`Report Fraud`, `Block Phone`, `My Numbers`, `Check IMEI`, `AI Helper`) reaches every critical task in one tap from Frame 1.
+2. **Lite / Simple Mode** disables WebGL 3D and heavy motion; it activates automatically when `prefers-reduced-motion` is enabled.
+3. **Repeatable 4-Beat Rhythm** for every scene: *Problem → Zoom → Proof Number → Action Button*.
+
+---
+
+## Screenshots
+
+| Desktop Hero (3D Phone + Quick Dock) | Mobile (390×844 · 0px Overflow) |
+| :---: | :---: |
+| ![Desktop Hero](docs/screenshots/hero-desktop.png) | ![Mobile Hero](docs/screenshots/hero-mobile.png) |
+
+| Mandatory Red 1930 Safety Fork | CEIR 3D Scroll Scene |
+| :---: | :---: |
+| ![1930 Safety Fork](docs/screenshots/safety-fork-1930.png) | ![CEIR 3D Scene](docs/screenshots/ceir-3d-scene.jpg) |
+
+| Full Hindi (हिंदी) Mode | 9-Tool Accessibility Panel |
+| :---: | :---: |
+| ![Hindi Chakshu Scene](docs/screenshots/chakshu-hindi.png) | ![Accessibility Panel](docs/screenshots/accessibility-panel.png) |
+
+| 17 Scannable Awareness Guides | WhatsApp-Style FAQ Chat |
+| :---: | :---: |
+| ![Awareness Guides](docs/screenshots/awareness-17-guides.jpg) | ![WhatsApp FAQ Chat](docs/screenshots/whatsapp-faq-chat.jpg) |
 
 ---
 
 ## Key Features Implemented
 
-- **Controlled 3D Scroll Stage (`src/components/three/SancharPhone3D.tsx`)**: Procedural React Three Fiber smartphone with per-scene animations (7 orbiting service spheres, Chakshu crimson waveform + magnifying lens, 7-day spam ring, CEIR translucent shield, fanned-out TAFCOP SIM tray, back X-ray IMEI flip, RICWIN globe, impact dot constellation) + ErrorBoundary fallback.
-- **Interactive Auto-Changing Banner Stage**: All 8 official Sanchar Saathi banners + 3D concept banner with Pause/Play, Previous/Next, progress dots, and direct action CTAs.
-- **Zero Missing Features / Complete Content Checklist**:
-  - Official Government of India Emblem & Sanchar Saathi Logo
-  - Hon'ble Union Minister **Shri Jyotiraditya M. Scindia** & Hon'ble MoS **Dr. Pemmasani Chandra Sekhar** (calm flat layout, zero 3D distortion on real people)
-  - All 8 Citizen Centric Services with live stats (`15.03L` inputs, `63.07L` actions, `66.78L` blocked, `41.06L` traced, `477.82L` received, `445.62L` resolved)
-  - All 16+ **Keep Yourself Aware** guides (including English & Hindi *Tales of Sanchar Sakhi*) with official icons
-  - All 9 **Walkthrough Videos** & all 9 searchable **FAQ Groups**
-  - **Impact Statistics** with Current / Trend / Daily Trend views, State/UT CEIR table & LSA TAFCOP table
-  - **Mobile App** section (`2.8Cr+` Play Store, `23L+` App Store, circle-wise adoption)
-  - **Recovered Phones Gallery** (Grid / Strip toggle using real field photos)
-  - All 11 **Official Useful Partner Logos** (C-DOT, DoT, Digital Bharat Nidhi, Telecom eServices, TEC, I4C, Digital Police, Tarang Sanchar, MyGov, UMANG, data.gov.in)
-  - Complete **Footer** (`help-sancharsaathi@gov.in`, `011-20907480`, `33,64,95,341` visitors, `16-12-2026 10:13:42`, Safe-to-Host badge, all 13 links)
-- **Full 9-Tool Accessibility Panel**: High Contrast, Invert, Saturation slider, Text Size (A− / Default / A+), Highlight Links, Hide Images, Big Cursor, Simple Mode, Reset All.
-- **Interactive Guided Form Flow**: Mandatory **Money Already Lost? → Call 1930** red safety fork, followed by `1 Details → 2 Verify OTP → 3 Review → Done + Request ID`.
-- **Non-Blocking AI Helper Drawer**: Routes plain-language problems to the exact service while reminding citizens never to share OTP, password, Aadhaar, or bank details.
-- **In-App Competition Deliverables Hub** (`UX Case Study` button): Website Selection, Heuristic & WCAG 2.2 AA Audit, Personas & Task Benchmarks, IA & User Flow Diagrams, Desktop/Mobile Wireframes, Before/After comparison using real screenshots, and Generative AI Disclosure.
+- **Controlled 3D Scroll Stage (`src/components/three/SancharPhone3D.tsx`)**: Procedural React Three Fiber smartphone with per-scene animations (8 orbiting hero service spheres, Chakshu crimson waveform + magnifying lens, 7-day spam ring, CEIR translucent shield, fanned-out TAFCOP SIM cards, back X-ray IMEI flip, RICWIN globe, trusted shield tick) + `ErrorBoundary` fallback.
+- **Interactive Auto-Changing Banner Stage**: All 8 official Sanchar Saathi banners + 3D concept banner with Pause/Play, Previous/Next, indicator dots, and direct action CTAs (zero cropped edges).
+- **Complete Official Content Preserved**:
+  - Government of India Emblem & Sanchar Saathi Logo
+  - Hon'ble Union Minister **Shri Jyotiraditya M. Scindia** & Hon'ble MoS **Dr. Pemmasani Chandra Sekhar** (flat, un-distorted portraits)
+  - All 8 Citizen Centric Services with headline portal counters (`15.03L` inputs, `63.07L` actions, `66.78L` blocked, `41.06L` traced, `477.82L` received, `445.62L` resolved)
+  - All **17** **Keep Yourself Aware** guides (including English & Hindi *Tales of Sanchar Sakhi*)
+  - All 9 **Walkthrough Videos** & all 9 searchable **FAQ Groups** (WhatsApp-style chat UI)
+  - **Impact Statistics** with animated visitor count-up, pulsing regional India map, Current / Trend / Daily tabs, and State/UT CEIR + LSA TAFCOP tables
+  - **Mobile App** section (`2.8Cr+` Play Store, `23L+` App Store, circle adoption cards)
+  - **Recovered Phones Gallery** using real field photos
+  - All 11 **Official Useful Partner Logos** in dual-row marquee + complete **Footer** (`help-sancharsaathi@gov.in`, `011-20907480`, Safe-to-Host badge, all 13 links)
+- **Full 9-Tool Accessibility Panel**: Simple/Lite Mode, Text Size (`A−` / Default / `A+`, 88%–135%), Saturation slider, High Contrast, Invert Colors, Highlight Links, Hide Images, Big Cursor, Reset All.
+- **Interactive Guided Form Flow (`src/components/modals/GuidedFormModal.tsx`)**: Mandatory **Money Already Lost? → Call 1930** red safety fork for Chakshu Fraud & RICWIN, followed by `1 Details → 2 Verify OTP → 3 Review → Done + Request ID`.
+- **Dedicated AI Helper Page (`src/components/pages/AiHelperPage.tsx`)**: Reactive 3D AI mascot (`Idle` / `Thinking` / `Replying`) that routes plain-language problems to the exact service while reminding citizens never to share OTP, password, Aadhaar, or bank details.
+- **In-App UX Case Study Modal** (`Case Study` / `UX Case Study`): Website Selection, Heuristic & WCAG 2.2 AA Audit, Personas, IA & Flows, Before/After, and Generative AI Disclosure.
 
 ---
 
-## Documentation & Deliverables
+## Visual System & Verified WCAG Contrast
 
-- [docs/COMPETITION_DELIVERABLES.md](docs/COMPETITION_DELIVERABLES.md) — Full Zenigma IIT Roorkee case study
-- [docs/ARCHITECTURE_USERFLOW_WIREFRAMES.md](docs/ARCHITECTURE_USERFLOW_WIREFRAMES.md) — User Flow, Workflow, Information Architecture, System Architecture & Wireframes
-- `docs/diagrams/` — Original User Flow & Site Architecture diagrams
-- `archive-nsp/` — Previous repository draft preserved cleanly
-
----
-
-## Design System Tokens
-
-| Token | Value | Usage |
-| --- | --- | --- |
-| Deep Navy | `#0B1F4D` | Primary identity, headers, footer |
-| Action Blue | `#1457D9` | Primary CTAs, active states |
-| Saffron Accent | `#F59E0B` | Highlights, focus rings, accents only |
-| Safe Green | `#15803D` | Verified ticks, recovery stats, success |
-| Alert Red | `#B91C1C` | 1930 emergency fork, fraud alerts |
-| Off-White Canvas | `#F7F9FC` | Clean reading surface |
-| Typography | `Noto Sans` + `Noto Sans Devanagari` + `JetBrains Mono` | 18px+ body readability, 48px+ touch targets |
+| Token | Hex | Computed Contrast | Usage |
+| --- | --- | --- | --- |
+| Deep Navy | `#0B1F4D` | `15.9:1` AAA on `#FFFFFF` | Primary identity, headers, footer |
+| Action Blue | `#1457D9` | `6.2:1` AA with `#FFFFFF` | Primary CTAs, active states, CEIR |
+| Saffron Accent | `#F59E0B` | `7.4:1` AAA with `#0B1F4D` | Focus rings, highlights, accents |
+| Safe Green | `#15803D` | `5.0:1` AA with `#FFFFFF` | Verified ticks, KYM, success |
+| Alert Red | `#B91C1C` | `6.5:1` AA with `#FFFFFF` | 1930 emergency fork, fraud alerts |
+| Off-White Canvas | `#F4F7FC` | `14.8:1` AAA with `#0B1F4D` | Clean reading surface |
+| Typography | `Noto Sans` + `Noto Sans Devanagari` + `JetBrains Mono` | `16px` base (scalable `88%–135%`) | `44px+` minimum touch targets |
 
 ---
 
-## Local Development
+## Local Setup & Production Build
 
 ```bash
 npm install
 npm run dev
 ```
 
-Build for production:
+Verify TypeScript & build for production:
 
 ```bash
 npm run build
+npm run preview
+```
+
+Deploy to Vercel (`vercel.json` included with SPA rewrite and security headers):
+
+```bash
+npx vercel --prod
 ```
 
 ---
 
-## Generative AI Disclosure (Zenigma Contest T&Cs)
+## Documentation
 
-In accordance with Zenigma IIT Roorkee rules, generative AI was transparently used for:
-- 4 custom soft matte 3D isometric banner illustrations (`public/images/banners/`), created with no real people, logos, or government emblems.
-- Accelerated React + Three.js + Tailwind frontend prototyping, documentation formatting, and accessibility scaffolding.
-- Core UX thinking, “One Phone, One Day” storyline, citizen-needs IA, audit criteria, personas, and real Sanchar Saathi asset curation remain the team's own work.
+- [docs/COMPETITION_DELIVERABLES.md](docs/COMPETITION_DELIVERABLES.md) — Zenigma IIT Roorkee case study
+- [docs/ARCHITECTURE_USERFLOW_WIREFRAMES.md](docs/ARCHITECTURE_USERFLOW_WIREFRAMES.md) — User Flow, IA, Technical Architecture & Wireframes
+- `docs/diagrams/` — Sitemap & User Flow diagrams
+- `docs/screenshots/` — Live desktop & mobile captures
+- `archive-nsp/` — Previous repository draft preserved locally
+
+---
+
+## Data Honesty & Generative AI Disclosure (Zenigma T&Cs)
+
+- **Data Note:** Headline service counters (`66.78L`, `41.06L`, `63.07L`, `15.03L`, `477.82L`, `445.62L`) mirror portal snapshots. Two visitor snapshots exist: `33,64,95,341` (earlier code/capture) and `33,77,02,255` (newer live portal capture), both stamped `16-12-2026 10:13:42`. State/UT, LSA, circle-wise tables, trend curves, and task-time targets are **illustrative samples / design targets**, not measured user-testing results.
+- **Team-Owned:** “One Phone, One Day” storyline, citizen-needs IA, heuristic audit, persona framing, real Sanchar Saathi asset curation, and product direction.
+- **AI-Assisted:** 4 custom soft matte 3D isometric banner illustrations (`public/images/banners/`, no real people, logos, or emblems) and accelerated React/Three.js/Tailwind frontend prototyping and documentation formatting.

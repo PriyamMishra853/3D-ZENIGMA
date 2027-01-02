@@ -2,7 +2,17 @@ node_modules
 dist
 dist-ssr
 *.local
+*.log
+*.tsbuildinfo
 .DS_Store
 .env
 .env.*
+.vercel
 node_modules/.tmp
+
+# Local submission / reference files (not part of web app repo)
+ZENIGMA.pdf
+3D-ZENIGMA/
+ppt images
+pptimages/
+*.pptx

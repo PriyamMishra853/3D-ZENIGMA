@@ -27,7 +27,7 @@ See full diagrams and ASCII wireframes in [ARCHITECTURE_USERFLOW_WIREFRAMES.md](
 
 ### 5. High-Fidelity Visual System
 - **Deep Navy** `#0B1F4D` · **Action Blue** `#1457D9` · **Saffron** `#F59E0B` · **Safe Green** `#15803D` · **Alert Red** `#B91C1C` · **Off-White** `#F7F9FC`
-- **Typography:** `Noto Sans` + `Noto Sans Devanagari` (`18px+` base body), `JetBrains Mono` for IMEI/Request IDs, `48px+` minimum touch targets.
+- **Typography:** `Noto Sans` + `Noto Sans Devanagari` (`16px` base scalable to `135%`), `JetBrains Mono` for IMEI/Request IDs, `44px+` minimum touch targets.
 
 ### 6. Before-and-After Comparison
 Real screenshots captured from `sancharsaathi.gov.in` are stored in `public/images/original/` and paired side-by-side with our redesigned views inside the app’s **UX Case Study → Before / After** tab.

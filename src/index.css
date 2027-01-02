@@ -134,16 +134,18 @@ html.a11y-big-cursor * {
   }
 }
 
-.ss-card {
-  background: var(--ss-surface);
-  border: 1px solid var(--ss-border);
-  border-radius: 18px;
-  box-shadow: 0 8px 24px -10px rgba(11, 31, 77, 0.08);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
+@layer components {
+  .ss-card {
+    background: var(--ss-surface);
+    border: 1px solid var(--ss-border);
+    border-radius: 18px;
+    box-shadow: 0 8px 24px -10px rgba(11, 31, 77, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
 
-.ss-card:hover {
-  box-shadow: 0 16px 36px -12px rgba(11, 31, 77, 0.14);
+  .ss-card:hover {
+    box-shadow: 0 16px 36px -12px rgba(11, 31, 77, 0.14);
+  }
 }
 
 .ss-glass {

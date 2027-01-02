@@ -88,7 +88,7 @@ export const MENU_GROUPS = [
     labelHi: 'जानकारी',
     accent: '#F59E0B',
     items: [
-      { label: 'Keep Yourself Aware (16 Guides)', target: 'awareness', desc: 'UPI scams, Jump Deposit, Sextortion, Fake Challan & more' },
+      { label: 'Keep Yourself Aware (17 Guides)', target: 'awareness', desc: 'UPI scams, Jump Deposit, Sextortion, Fake Challan & more' },
       { label: 'FAQs & Video Guides', target: 'about-faq', desc: 'Word-for-word FAQ groups & 9 walkthrough videos' },
       { label: 'Impact Statistics', target: 'impact', desc: 'State/UT & LSA tables with Current, Trend & Daily views' },
       { label: 'About Sanchar Saathi', target: 'about-faq', desc: 'DoT mission, visitor count, and citizen security promise' },
