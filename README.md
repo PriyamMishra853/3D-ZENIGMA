@@ -99,6 +99,7 @@ npx vercel --prod
 
 - [docs/COMPETITION_DELIVERABLES.md](docs/COMPETITION_DELIVERABLES.md) — Zenigma IIT Roorkee case study
 - [docs/ARCHITECTURE_USERFLOW_WIREFRAMES.md](docs/ARCHITECTURE_USERFLOW_WIREFRAMES.md) — User Flow, IA, Technical Architecture & Wireframes
+- `docs/deliverables/charts/` — 7 high-DPI UX, IA, User Flow, Wireframe, Architecture, Design System & Persona charts (`01`–`07`)
 - `docs/diagrams/` — Sitemap & User Flow diagrams
 - `docs/screenshots/` — Live desktop & mobile captures
 - `archive-nsp/` — Previous repository draft preserved locally

@@ -52,7 +52,7 @@ export const VisitorCounterAndMap: React.FC<{ lang: Lang }> = ({ lang }) => {
   }, []);
 
   return (
-    <div ref={ref} className="ss-card p-6 sm:p-8 bg-gradient-to-br from-[#0B1F4D] via-[#0E2966] to-[#071533] text-white grid lg:grid-cols-12 gap-8 items-center">
+    <div ref={ref} className="rounded-2xl border border-[#1E3A8A] shadow-xl p-6 sm:p-8 bg-gradient-to-br from-[#0B1F4D] via-[#0E2966] to-[#071533] text-white grid lg:grid-cols-12 gap-8 items-center">
       {/* Left: Fast Animated Count-Up Visitor Counter */}
       <div className="lg:col-span-6 space-y-4">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[11px] font-extrabold text-[#FDE68A]">

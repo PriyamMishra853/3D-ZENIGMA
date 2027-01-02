@@ -8,23 +8,30 @@ export interface AuditIssue {
   impact: string;
 }
 
+export const DELIVERABLE_LINKS = {
+  githubRepo: 'https://github.com/PriyamMishra853/3D-ZENIGMA',
+  targetPortal: 'https://sancharsaathi.gov.in/',
+};
+
 export const AUDIT_ISSUES: AuditIssue[] = [
   {
     id: 'A1',
     heuristic: 'Match Between System & Real World',
     wcag: '3.1.5 Reading Level',
     severity: 'Critical',
-    finding: 'Technical acronyms like CEIR, TAFCOP, UCC, RICWIN, and KYM lead the navigation instead of human problems (“Block lost phone”, “Report spam”).',
-    fix: 'Grouped under 4 plain-language Citizen Needs: Report, Protect, Check, and Learn, plus a persistent Quick Task dock.',
-    impact: 'Reduces time-to-first-action for first-time seniors and students.',
+    finding:
+      'Technical acronyms like CEIR, TAFCOP, UCC, RICWIN, and KYM lead the navigation instead of human problems (“Block lost phone”, “Report spam”).',
+    fix: 'Grouped under 4 plain-language Citizen Needs: Report, Protect, Check, and Learn, plus a persistent Quick Task dock & 8 radial 3D pills.',
+    impact: 'Reduces time-to-first-action for first-time seniors and college students.',
   },
   {
     id: 'A2',
     heuristic: 'Flexibility & Efficiency of Use',
     wcag: '2.4.1 Bypass Blocks',
     severity: 'Critical',
-    finding: 'Visitors must scroll past a tall minister rail, large quiz banner, and cookie bar before seeing core emergency/safety services.',
-    fix: 'Sticky Quick Task dock puts Fraud, Block Phone, My Numbers, Check IMEI, and More within one tap on frame 1.',
+    finding:
+      'Visitors must scroll past a tall minister rail, large quiz banner, and cookie bar before seeing core emergency/safety services.',
+    fix: 'Sticky Quick Task dock puts Report Fraud, Block Phone, My Numbers, Check IMEI, and AI Helper within one tap on frame 1.',
     impact: 'Cuts critical task discovery from ~45 seconds to under 3 seconds.',
   },
   {
@@ -32,8 +39,9 @@ export const AUDIT_ISSUES: AuditIssue[] = [
     heuristic: 'Error Prevention',
     wcag: '3.3.4 Error Prevention',
     severity: 'High',
-    finding: 'Citizens who already lost money often file a preventive Chakshu report instead of calling 1930 cybercrime helpline immediately.',
-    fix: 'Mandatory red-accent safety fork (“Money already lost? → Call 1930 at once”) before every fraud reporting form.',
+    finding:
+      'Citizens who already lost money often file a preventive Chakshu report instead of calling 1930 cybercrime helpline immediately.',
+    fix: 'Mandatory red-accent safety fork (“Money already lost? → Call 1930 at once”) inside the startup notice and before every fraud reporting form.',
     impact: 'Prevents delayed financial recovery during the golden hour.',
   },
   {
@@ -41,17 +49,19 @@ export const AUDIT_ISSUES: AuditIssue[] = [
     heuristic: 'Aesthetic & Minimalist Design',
     wcag: '1.4.10 Reflow / 1.4.4 Resize',
     severity: 'High',
-    finding: 'Dense cookie consent banner covers the bottom of laptop screens; uniform white service cards give zero visual priority.',
-    fix: 'Clean non-blocking cookie drawer, generous 18px+ Noto Sans typography, and visual storytelling tied to a single 3D hero handset.',
-    impact: 'Clearer hierarchy, higher trust, and easier mobile thumb scanning.',
+    finding:
+      'Dense cookie consent banner covers the bottom of laptop screens; uniform white service cards give zero visual priority; blocking AI modal traps load.',
+    fix: 'Non-blocking cookie drawer, full uncropped 9-slide Banner Stage, 18px+ Noto Sans typography, and glassmorphic leadership hover overlays.',
+    impact: 'Clearer visual hierarchy, higher trust, and easier mobile thumb scanning.',
   },
   {
     id: 'A5',
     heuristic: 'Help & Documentation',
     wcag: '2.4.6 Headings & Labels',
     severity: 'Medium',
-    finding: 'Walkthrough videos and FAQs sit far below the fold in separate accordion strips with no contextual link from the service itself.',
-    fix: 'Contextual video button, proof stats, and 3 plain steps sit directly inside each service scene + unified searchable FAQ.',
+    finding:
+      'Walkthrough videos and FAQs sit far below the fold in collapsed accordion strips with no contextual link from the service itself.',
+    fix: 'Contextual video button, proof stats, and 3 plain steps inside every service scene + WhatsApp-style searchable FAQ & dedicated 3D AI Mascot.',
     impact: 'Eliminates back-and-forth jumping between About, FAQ, and Forms.',
   },
   {
@@ -59,71 +69,100 @@ export const AUDIT_ISSUES: AuditIssue[] = [
     heuristic: 'Accessibility & Motion Inclusivity',
     wcag: '2.3.3 Animation / 1.4.3 Contrast',
     severity: 'High',
-    finding: 'Rich portals risk excluding low-vision users, older hardware, or people with vestibular sensitivity.',
-    fix: 'Full 9-tool Accessibility panel + one-tap Simple Mode that disables 3D/motion automatically when prefers-reduced-motion is set.',
-    impact: 'Meets WCAG 2.2 AA targets with 44px+ touch targets and keyboard focus rings.',
+    finding:
+      'Rich 3D portals risk excluding low-vision users, Hindi-first seniors, older hardware, or people with vestibular sensitivity.',
+    fix: 'Full 9-tool Accessibility panel + 100% EN/HI Devanagari parity + one-tap 3D ↔ Lite Simple Mode (auto-enabled on prefers-reduced-motion).',
+    impact: 'Exceeds WCAG 2.2 AA contrast targets (15.9:1 Navy) with 44px+ touch targets.',
   },
 ];
 
 export const BEFORE_AFTER_ITEMS = [
   {
     id: 'ba-hero',
-    title: 'Hero & Primary Navigation',
-    originalImage: '/images/original/original-hero.jpg',
-    newImage: '/images/banners/banner-hero.jpg',
+    title: 'First Impression, Navigation & Hero Discovery',
+    originalImage: '/images/deliverables/old/old-01-hero-cookies.jpg',
+    newImage: '/images/deliverables/new/new-hero-radial.jpg',
     beforePoints: [
-      'Ministers rail + ₹3L quiz banner dominate above-the-fold space',
-      'Core telecom safety tasks hidden below the viewport fold',
-      'Flat 10-link top bar mirrors department silos, not citizen needs',
+      'Bottom cookie banner cuts off service cards on laptop screens',
+      'Ministers rail & quiz banner push core safety tasks below the fold',
+      'Department-silo top bar uses bureaucratic terms instead of citizen goals',
     ],
     afterPoints: [
-      'Immediate 7 AM “One Phone, One Day” 3D hero with orbiting service icons',
-      'Sticky Quick Task dock gives 1-tap access to Fraud, Block, SIMs, IMEI',
-      'Quiz banner preserved inside the clean interactive Banner Stage carousel',
+      'Interactive 3D Hero handset expands 8 plain-language radial pills on tap',
+      'Sticky Quick Task Dock puts Fraud, Block, SIMs, IMEI & AI 1 tap away',
+      'Uncropped 9-slide Official Banner Stage sits cleanly above with Pause/Next',
+    ],
+  },
+  {
+    id: 'ba-ai',
+    title: 'AI Assistant & Startup Experience (No Blocking Traps)',
+    originalImage: '/images/deliverables/old/old-02-blocking-ai-popup.jpg',
+    newImage: '/images/deliverables/new/new-11-ai-mascot-page.jpg',
+    beforePoints: [
+      'Full-screen blocking AI modal hijacks the first visit before orientation',
+      'Cramped corner AI widget mixes chat & long dropdowns inside a tiny box',
+    ],
+    afterPoints: [
+      'Dedicated non-blocking AI Assistant page with interactive 3D Mascot',
+      'Compact dismissible Startup Notice highlights 1930 golden-hour helpline',
+      'Plain-language problem prompts route straight into pre-labelled forms',
     ],
   },
   {
     id: 'ba-services',
-    title: 'Citizen Centric Services Discovery',
-    originalImage: '/images/original/original-services.jpg',
-    newImage: '/images/banners/banner-chakshu.jpg',
+    title: 'Citizen Centric Services Discovery (8 Core Services)',
+    originalImage: '/images/deliverables/old/old-05-services-grid.jpg',
+    newImage: '/images/deliverables/new/new-02-scroll-ceir-3d.jpg',
     beforePoints: [
-      '6 identical white boxes with tiny monochrome icons and long legal labels',
-      'No distinction between urgent fraud prevention vs routine ISP lookup',
-      'Heavy bottom cookie banner obscures cards on 13" laptops',
+      '7 identical white boxes with monochrome icons and zero priority cues',
+      'No distinction between urgent fraud reporting vs routine ISP lookup',
     ],
     afterPoints: [
-      'Color-coded problem scenes: Alert Red (Fraud), Blue (Protect), Green (Check)',
-      'Every scene follows 4 clear beats: Problem → Zoom → Proof Number → Action',
-      'Urgent 1930 red warning fork appears before any financial-loss report',
+      'Continuous 4-beat scroll story: Problem -> 3D Zoom -> Proof -> Action CTA',
+      'Sticky R3F 3D phone morphs per scene (Shield, SIM tray, IMEI back-flip)',
+      'Mandatory red 1930 warning fork before financial fraud submission',
     ],
   },
   {
     id: 'ba-awareness',
-    title: 'Keep Yourself Aware (17 Scam Guides)',
-    originalImage: '/images/original/original-awareness.jpg',
-    newImage: '/images/banners/banner-ceir.jpg',
+    title: 'Keep Yourself Aware — All 17 Citizen Guides',
+    originalImage: '/images/deliverables/old/old-04-awareness-dots.jpg',
+    newImage: '/images/deliverables/new/new-05-awareness-17.jpg',
     beforePoints: [
-      'Tiny circular thumbnails inside a 3-card dot slider with 15+ unlabeled dots',
-      'Users cannot scan scam types at a glance or read takeaways inline',
+      '3-card carousel hidden behind 15+ tiny unlabeled pagination dots',
+      'Users cannot scan scam alerts at a glance or compare categories',
     ],
     afterPoints: [
-      'Tactile horizontal awareness shelf with category pills and instant modal preview',
-      'All 17 guides (English & Hindi Tales of Sanchar Sakhi included) preserved',
+      'All 17 guides visible in a clean color-coded grid (Sextortion, Jump Deposit, UPI, APK Challan, Sanchar Sakhi EN/HI)',
+      'Tap any card for immediate safety steps in English or Hindi',
     ],
   },
   {
-    id: 'ba-app',
-    title: 'Mobile App, Statistics & Footer Trust',
-    originalImage: '/images/original/original-app.jpg',
-    newImage: '/images/banners/banner-network.jpg',
+    id: 'ba-faq',
+    title: 'Frequently Asked Questions — Accordion Wall to WhatsApp Chat',
+    originalImage: '/images/deliverables/old/old-08-faq-accordion.jpg',
+    newImage: '/images/deliverables/new/new-09-whatsapp-faq.jpg',
     beforePoints: [
-      'Basic static wireframe phone outline beside plain QR codes',
-      'Registration statistics hidden behind a small inline text link',
+      '9 collapsed text accordions force repetitive clicking & deep scrolling',
+      'Critical rules (1930 vs Chakshu, 7-day UCC rule) stay buried inside text',
     ],
     afterPoints: [
-      'Live 3D phone homecoming scene with interactive circle-wise adoption stats',
-      'Play Store (2.8Cr+) and App Store (23L+) badges with crisp trust hierarchy',
+      'Familiar WhatsApp-style Q&A chat UI with instant keyword search',
+      'Zero cognitive friction for seniors and mobile-first users',
+    ],
+  },
+  {
+    id: 'ba-impact',
+    title: 'Portal Statistics, Regional Reach & Civic Trust',
+    originalImage: '/images/deliverables/old/old-03-about-visitors.jpg',
+    newImage: '/images/deliverables/new/new-visitor-map.jpg',
+    beforePoints: [
+      'Visitor count (33.77Cr) appears as plain static text inside About',
+      'Detailed State/LSA impact requires hunting for small external links',
+    ],
+    afterPoints: [
+      'Animated 33,64,95,341 count-up beside an interactive pulsing India SVG map',
+      'Interactive Current / 6M Trend / Daily chart + State CEIR & LSA tables',
     ],
   },
 ];
@@ -132,29 +171,72 @@ export const RESEARCH_PERSONAS = [
   {
     name: 'Meera (20, College Student)',
     context: 'Uses mobile daily on hostel Wi-Fi; lost phone once in an auto; buys used electronics.',
-    goals: ['Block lost phone fast without waiting in queues', 'Check IMEI of a second-hand phone in the shop', 'Stop promotional spam bursts during exams'],
-    painPoints: ['“What is CEIR vs KYM? Just say Block Phone!”', 'Long police/document forms feel scary without a checklist'],
+    goals: [
+      'Block lost phone fast without waiting in queues',
+      'Check IMEI of a second-hand phone in the shop',
+      'Stop promotional spam bursts during exams',
+    ],
+    painPoints: [
+      '“What is CEIR vs KYM? Just say Block Phone!”',
+      'Long police/document forms feel scary without a checklist',
+    ],
   },
   {
     name: 'Dadaji (68, Retired Senior)',
     context: 'First-time smartphone user; prefers Hindi/English large text; worried about KYC calls.',
-    goals: ['Verify if a bank call or helpline number is real', 'Check no unknown SIM card was issued in his name', 'Avoid accidentally pressing wrong small buttons'],
-    painPoints: ['Small fonts and dense dropdowns cause panic', 'Confused between reporting fraud and already losing money'],
+    goals: [
+      'Verify if a bank call or helpline number is real',
+      'Check no unknown SIM card was issued in his name',
+      'Avoid accidentally pressing wrong small buttons',
+    ],
+    painPoints: [
+      'Small fonts, dense accordions, and dropdowns cause panic',
+      'Confused between reporting fraud and already losing money',
+    ],
   },
 ];
 
 export const TEST_TASK_METRICS = [
-  { task: 'Report a fake KYC call (Chakshu)', originalSec: '48s avg (estimated baseline)', redesignedGoal: '< 10s to start form', status: 'Target · Test with 5–8 users' },
-  { task: 'Find Block Lost Phone (CEIR)', originalSec: '35s avg (estimated baseline)', redesignedGoal: '1 tap via Quick Dock', status: 'Target · Test with 5–8 users' },
-  { task: 'Check 15-digit IMEI validity', originalSec: '42s avg (estimated baseline)', redesignedGoal: '< 12s with *#06# guide', status: 'Target · Test with 5–8 users' },
-  { task: 'Locate 1930 financial fraud helpline', originalSec: 'Hidden inside inner pages', redesignedGoal: 'Visible in < 3s (Red fork)', status: 'Verified in prototype UI' },
+  {
+    task: 'Report a fake KYC call (Chakshu)',
+    originalSec: '~48s avg (heuristic baseline)',
+    redesignedGoal: '< 10s (1-tap Dock + 3 steps)',
+    status: 'Protocol ready · 5–8 user test (incl. 2 seniors)',
+  },
+  {
+    task: 'Find Block Lost Phone (CEIR)',
+    originalSec: '~35s avg (heuristic baseline)',
+    redesignedGoal: '1 tap via Quick Dock / 3D Pill',
+    status: 'Protocol ready · 5–8 user test (incl. 2 seniors)',
+  },
+  {
+    task: 'Check 15-digit IMEI validity',
+    originalSec: '~42s avg (heuristic baseline)',
+    redesignedGoal: '< 12s with *#06# + 14422 guide',
+    status: 'Protocol ready · 5–8 user test (incl. 2 seniors)',
+  },
+  {
+    task: 'Locate 1930 financial fraud helpline',
+    originalSec: 'Hidden inside FAQ accordion text',
+    redesignedGoal: 'Visible in < 3s (Startup + Red fork)',
+    status: 'Verified in prototype UI',
+  },
 ];
 
 export const AI_DISCLOSURE = {
   rule: 'Zenigma IIT Roorkee Contest T&Cs require transparent credit for generative AI used in ideation, placeholder copy, or visual assets.',
   items: [
-    { tool: 'Team UX Direction & Storyline', role: 'Core “One Phone, One Day” concept, citizen-needs IA, audit criteria, Meera & Dadaji personas, and competition decisions.' },
-    { tool: 'Generative Image Assets', role: '4 custom soft matte 3D isometric banner illustrations (Hero, Chakshu, CEIR/SIM, App/Network) created without real people, logos, or emblems.' },
-    { tool: 'AI Coding & Prototyping Assistance', role: 'Accelerated React + Three.js + GSAP frontend implementation, interactive guided forms, accessibility panel, and documentation formatting.' },
+    {
+      tool: 'Team UX Direction & Storyline',
+      role: 'Core “One Phone, One Day” concept, citizen-needs IA, audit scoring, Meera & Dadaji personas, and competition decisions.',
+    },
+    {
+      tool: 'Generative Image Assets',
+      role: '4 custom soft matte 3D isometric banner illustrations (public/images/banners/) created without real people, logos, or emblems.',
+    },
+    {
+      tool: 'AI Coding & Prototyping Assistance',
+      role: 'Accelerated React + Three.js + Framer Motion frontend implementation, guided forms, 9-tool accessibility panel, and deck visual formatting.',
+    },
   ],
 };
